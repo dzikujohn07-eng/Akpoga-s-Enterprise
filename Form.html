@@ -1,0 +1,317 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Akpoga's Enterprise</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 40px 15px;
+      background: linear-gradient(135deg, #052e16, #16a34a);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      margin: auto;
+      padding: 35px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,.35);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 55px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #064e3b;
+      margin: 10px 0;
+    }
+
+    .description {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22,163,74,.12);
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .terms {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .terms input {
+      width: auto;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #16a34a;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
+
+    #success {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #166534;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="logo"></div>
+
+    <h1>Akpoga's Enterprise</h1>
+
+    <p class="description">
+      Apply to become a member of us
+    </p>
+
+    <form id="applicationForm">
+
+      <div class="row">
+
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input
+            type="text"
+            id="firstName"
+            placeholder="First name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input
+            type="text"
+            id="lastName"
+            placeholder="Last name"
+            required
+          >
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input
+            type="number"
+            id="age"
+            min="13"
+            max="60"
+            placeholder="Your age"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="position">Position</label>
+
+          <select id="position" required>
+            <option value="">Select position</option>
+            <option>Accountant</option>
+            <option>Secretary</option>
+            <option>Receptionist</option>
+            <option>Security</option>
+            <option>HR</option>
+            <option>Cleaner</option>
+            <option>Driver</option>
+            <option>COOK/CHEF</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="example@email.com"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+
+        <input
+          type="tel"
+          id="phone"
+          placeholder="+233 ..."
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="experience">
+          Experience
+        </label>
+
+        <select id="experience" required>
+          <option value="">Select experience</option>
+          <option>FRESHER</option>
+          <option>PROFFESSIONAL</option>
+          <option>LEGENDARY</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="reason">
+          Why do you want to join?
+        </label>
+
+        <textarea
+          id="reason"
+          placeholder="Tell us about yourself..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="terms">
+        <input
+          type="checkbox"
+          id="agree"
+          required
+        >
+
+        <label for="agree">
+          I agree to the application terms.
+        </label>
+      </div>
+
+      <button type="submit">
+        SUBMIT APPLICATION 
+      </button>
+
+    </form>
+
+    <div id="success">
+      ✅ Application submitted successfully!
+    </div>
+
+  </div>
+
+
+  <script>
+
+    const form =
+      document.getElementById("applicationForm");
+
+    const success =
+      document.getElementById("success");
+
+
+    form.addEventListener(
+      "submit",
+      function(event) {
+
+        event.preventDefault();
+
+        success.style.display = "block";
+
+        form.reset();
+
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "smooth"
+        });
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
+```
